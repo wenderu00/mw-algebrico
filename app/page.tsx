@@ -1,69 +1,126 @@
-import Image from "next/image";
+import { ArrowRight, BookOpen, ChartNoAxesCombined, Timer } from "lucide-react";
+import Link from "next/link";
 
-export default function Home() {
+import { visualDoBloco } from "@/components/catalogo/blocos-visual";
+import { ordemDosBlocos, resumirConceitos } from "@/components/catalogo/tipos";
+import { ContinuarEstudo } from "@/components/trilha/continuar";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CodeComment } from "@/components/ui/code-comment";
+import { FeatureGrid } from "@/components/ui/feature-grid";
+import { Footer } from "@/components/ui/footer";
+import { Hero } from "@/components/ui/hero";
+import { IconTile } from "@/components/ui/icon-tile";
+import { Magnetic } from "@/components/ui/magnetic";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionTitle } from "@/components/ui/section-title";
+import { Tilt } from "@/components/ui/tilt";
+import { conceitos, conceitosDoBloco } from "@/content";
+import { blocos } from "@/content/tipos";
+
+const passos = [
+  {
+    icon: (
+      <IconTile category={1}>
+        <BookOpen />
+      </IconTile>
+    ),
+    title: "Entender",
+    description: "Ideia central, seções curtas, exemplos resolvidos e os erros mais comuns. Uma ideia de cada vez.",
+  },
+  {
+    icon: (
+      <IconTile category={2}>
+        <Timer />
+      </IconTile>
+    ),
+    title: "Praticar com cronômetro",
+    description: "Séries de fixação, revisão e desafio. Cada exercício mede o seu tempo contra o de um aluno preparado.",
+  },
+  {
+    icon: (
+      <IconTile category={3}>
+        <ChartNoAxesCombined />
+      </IconTile>
+    ),
+    title: "Analisar o desempenho",
+    description: "Como em O Algebrista, acerto e tempo se cruzam: domínio, seguro mas lento, rápido mas impreciso ou revisar.",
+  },
+];
+
+export default function Inicio() {
+  const indice = resumirConceitos(conceitos);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="-mx-4 -my-8 flex flex-col md:-mx-8">
+      <Hero
+        kicker="álgebra elementar"
+        title="Álgebra no tempo da prova."
+        description="Vinte conceitos, de conjuntos numéricos a funções, no nível de ENEM, Colégio Naval e EPCAr. Entenda, pratique contra o relógio e veja onde ajustar."
+        typing="// cada segundo conta"
+        actions={
+          <>
+            <Magnetic>
+              <Button asChild size="lg">
+                <Link href="/trilha/">
+                  Começar pela trilha
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </Magnetic>
+            <Button asChild size="lg" variant="secondary">
+              <Link href="/conceitos/">Ver catálogo</Link>
+            </Button>
+          </>
+        }
+      />
+
+      <div className="mx-auto flex w-full max-w-content flex-col gap-20 px-6 pb-24">
+        <ContinuarEstudo indice={indice} />
+
+        <Reveal as="section" className="flex flex-col gap-8">
+          <SectionTitle index="01" kicker="como funciona">
+            Três passos por conceito
+          </SectionTitle>
+          <FeatureGrid items={passos} columns={3} numbered={false} />
+        </Reveal>
+
+        <section className="flex flex-col gap-8">
+          <Reveal>
+            <SectionTitle index="02" kicker="blocos">
+              Quatro blocos, uma trilha
+            </SectionTitle>
+          </Reveal>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {ordemDosBlocos.map((b, i) => {
+              const { icone: Icone, categoria } = visualDoBloco[b];
+              const total = conceitosDoBloco(b).length;
+              return (
+                <Reveal as="li" key={b} index={i}>
+                  <Tilt className="h-full">
+                    <Card interactive className="h-full gap-4">
+                      <IconTile category={categoria}>
+                        <Icone />
+                      </IconTile>
+                      <CardHeader>
+                        <CardTitle>
+                          <CardAction asChild>
+                            <Link href={`/conceitos/?bloco=${b}`}>{blocos[b].nome}</Link>
+                          </CardAction>
+                        </CardTitle>
+                        <CardDescription>{blocos[b].descricao}</CardDescription>
+                      </CardHeader>
+                      <CodeComment className="mt-auto">{total === 1 ? "1 conceito" : `${total} conceitos`}</CodeComment>
+                    </Card>
+                  </Tilt>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
+
+      <Footer copyright="mw algébrico · álgebra elementar para concursos" backToTop={{ href: "#conteudo" }} />
     </div>
   );
 }

@@ -1,0 +1,306 @@
+import type { Conceito } from "../tipos";
+
+const conceito: Conceito = {
+  slug: "problemas-1-grau",
+  titulo: "Problemas do 1º grau",
+  bloco: "equacoes",
+  nivel: 2,
+  prerequisitos: ["equacao-1-grau", "sistemas-lineares"],
+  resumo: "Transformar um enunciado em equação ou sistema: idades, números consecutivos, frações de um todo, misturas e trabalho.",
+  ideiaCentral:
+    "O difícil de um problema não é a conta, é a tradução. Dê nome ao que você não sabe, escreva cada frase do enunciado como uma igualdade e só então resolva.",
+  secoes: [
+    {
+      id: "metodo",
+      titulo: "Um método em quatro passos",
+      paragrafos: [
+        "1. Leia até o fim e marque o que se pede. 2. Chame de $x$ (e $y$, se precisar) o que você não sabe. 3. Traduza cada informação em equação. 4. Resolva e confira no enunciado, não só na equação.",
+        "Escolha bem a incógnita: em geral, a menor quantidade ou aquela da qual as outras dependem.",
+      ],
+      dica: "A conferência final pega os erros de tradução, que a conta sozinha não mostra.",
+    },
+    {
+      id: "dicionario",
+      titulo: "Dicionário de tradução",
+      paragrafos: [
+        "Dobro de um número: $2x$. Metade: $\\frac{x}{2}$. Triplo de um número menos 4: $3x - 4$. Triplo da diferença entre um número e 4: $3(x - 4)$.",
+        "Três consecutivos: $x - 1$, $x$, $x + 1$. Dois pares consecutivos: $2n$ e $2n + 2$. \"A excede B em 5\": $A = B + 5$.",
+        "Número de dois algarismos com dezena $d$ e unidade $u$: $10d + u$.",
+      ],
+    },
+    {
+      id: "idades",
+      titulo: "Problemas de idade",
+      paragrafos: [
+        "Monte uma pequena tabela: idade hoje, há $t$ anos e daqui a $t$ anos. Todo mundo envelhece o mesmo número de anos, então some ou subtraia $t$ de todas as idades.",
+        "Exemplo rápido: pai com 40 e filho com 12. Em $t$ anos, o pai terá o dobro: $40 + t = 2(12 + t)$, então $t = 16$.",
+      ],
+      dica: "A diferença de idade entre duas pessoas nunca muda.",
+    },
+    {
+      id: "fracoes-trabalho",
+      titulo: "Frações de um todo e trabalho",
+      paragrafos: [
+        "Quando alguém gasta frações de uma quantia, cuidado com \"do que sobrou\": a segunda fração incide sobre o resto, não sobre o total.",
+        "Em problemas de trabalho, pense em quanto cada um faz por hora. Quem faz o serviço em 6 horas faz $\\frac{1}{6}$ dele por hora. Juntos, as frações por hora se somam.",
+      ],
+      destaque: "\\frac{1}{t_{\\text{juntos}}} = \\frac{1}{t_A} + \\frac{1}{t_B}",
+    },
+    {
+      id: "misturas-sistemas",
+      titulo: "Misturas e duas incógnitas",
+      paragrafos: [
+        "Quando há duas quantidades desconhecidas e duas informações independentes, monte um sistema: uma equação para a quantidade total e outra para o valor (preço, rodas, álcool...).",
+        "Exemplo rápido: 30 veículos entre carros e motos, com 100 rodas. $c + m = 30$ e $4c + 2m = 100$, então $c = 20$ e $m = 10$.",
+      ],
+    },
+  ],
+  exemplos: [
+    {
+      id: "ex-1",
+      titulo: "Consecutivos",
+      enunciado: "A soma de três números pares consecutivos é 78. Qual é o maior deles?",
+      passos: [
+        { explicacao: "Chame o do meio de $x$. Os pares vizinhos estão a 2 de distância.", conta: "(x - 2) + x + (x + 2) = 78" },
+        { explicacao: "Resolva.", conta: "3x = 78 \\implies x = 26" },
+        { explicacao: "Os números são 24, 26 e 28. Confira: $24 + 26 + 28 = 78$.", conta: "\\text{maior} = 28" },
+      ],
+      resposta: "$28$",
+    },
+    {
+      id: "ex-2",
+      titulo: "Fração do que sobrou",
+      enunciado: "Paulo gastou $\\frac{2}{5}$ do seu dinheiro e, depois, $\\frac{1}{3}$ do que sobrou. Ficou com 120 reais. Quanto tinha?",
+      passos: [
+        { explicacao: "Depois do primeiro gasto, sobram $\\frac{3}{5}$ de $x$.", conta: "x - \\frac{2}{5}x = \\frac{3}{5}x" },
+        { explicacao: "Ele gasta $\\frac{1}{3}$ desse resto e fica com $\\frac{2}{3}$ dele.", conta: "\\frac{2}{3} \\cdot \\frac{3}{5}x = \\frac{2}{5}x" },
+        { explicacao: "Iguale ao que sobrou.", conta: "\\frac{2}{5}x = 120 \\implies x = 300" },
+        { explicacao: "Confira: gasta 120, sobram 180; gasta 60, sobram 120.", conta: "120 = 120" },
+      ],
+      resposta: "$300$ reais",
+    },
+    {
+      id: "ex-3",
+      titulo: "Mistura com sistema",
+      enunciado: "Uma loja mistura café de 30 reais o quilo com café de 45 reais o quilo e obtém 60 kg a 40 reais o quilo. Quantos quilos do café mais barato usou?",
+      passos: [
+        { explicacao: "Sejam $x$ e $y$ os quilos de cada café. Equação da quantidade.", conta: "x + y = 60" },
+        { explicacao: "Equação do valor: a mistura vale $60 \\cdot 40 = 2400$ reais.", conta: "30x + 45y = 2400" },
+        { explicacao: "Substitua $y = 60 - x$.", conta: "30x + 2700 - 45x = 2400 \\implies 15x = 300" },
+        { explicacao: "Resolva.", conta: "x = 20" },
+      ],
+      resposta: "$20$ kg",
+    },
+  ],
+  errosComuns: [
+    {
+      errado: "\"O triplo de um número menos 4\" como $3(x - 4)$",
+      certo: "$3x - 4$",
+      porque: "Primeiro se calcula o triplo, depois se tira 4. O parêntese só aparece em \"o triplo da diferença\".",
+    },
+    {
+      errado: "Gastou $\\frac{2}{5}$ e depois $\\frac{1}{3}$ do resto: sobra $1 - \\frac{2}{5} - \\frac{1}{3}$",
+      certo: "Sobra $\\frac{2}{3} \\cdot \\frac{3}{5} = \\frac{2}{5}$ do total",
+      porque: "A segunda fração é do que sobrou, não do total. Frações de partes diferentes não se subtraem direto.",
+    },
+    {
+      errado: "Em $t$ anos: pai $40 + t$ e filho $12$",
+      certo: "Pai $40 + t$ e filho $12 + t$",
+      porque: "O tempo passa para todo mundo. Some $t$ a todas as idades.",
+    },
+    {
+      errado: "A faz em 6 h, B em 3 h, juntos em $\\frac{6+3}{2} = 4{,}5$ h",
+      certo: "Juntos: $\\frac{1}{6} + \\frac{1}{3} = \\frac{1}{2}$ por hora, ou seja, 2 h",
+      porque: "Juntos, terminam mais rápido que o mais rápido sozinho. O que se soma é o ritmo, não o tempo.",
+    },
+  ],
+  exercicios: [
+    {
+      id: "problemas-1-grau-fixacao-1",
+      serie: "fixacao",
+      tipo: "numerica",
+      enunciado: "A soma de três números inteiros consecutivos é 84. Qual é o maior deles?",
+      rotulo: "Maior número",
+      resposta: "29",
+      resolucao: [
+        { explicacao: "Chame o do meio de $x$.", conta: "(x - 1) + x + (x + 1) = 84" },
+        { explicacao: "Resolva.", conta: "3x = 84 \\implies x = 28" },
+        { explicacao: "Os números são 27, 28 e 29.", conta: "\\text{maior} = 29" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 40,
+    },
+    {
+      id: "problemas-1-grau-fixacao-2",
+      serie: "fixacao",
+      tipo: "numerica",
+      enunciado: "Uma mãe tem 38 anos e a filha tem 10. Daqui a quantos anos a mãe terá o dobro da idade da filha?",
+      rotulo: "Anos",
+      resposta: "18",
+      resolucao: [
+        { explicacao: "Em $t$ anos, as duas envelhecem $t$.", conta: "38 + t = 2(10 + t)" },
+        { explicacao: "Resolva.", conta: "38 + t = 20 + 2t \\implies t = 18" },
+        { explicacao: "Confira: 56 e 28.", conta: "56 = 2 \\cdot 28" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 50,
+    },
+    {
+      id: "problemas-1-grau-fixacao-3",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "O dobro de um número, somado com 15, é igual ao triplo desse número menos 4. Qual é o número?",
+      opcoes: ["$11$", "$27$", "$19$", "$-19$"],
+      correta: 2,
+      resolucao: [
+        { explicacao: "Traduza: \"triplo desse número menos 4\" é $3x - 4$.", conta: "2x + 15 = 3x - 4" },
+        { explicacao: "Resolva.", conta: "15 + 4 = 3x - 2x \\implies x = 19" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 40,
+    },
+    {
+      id: "problemas-1-grau-fixacao-4",
+      serie: "fixacao",
+      tipo: "numerica",
+      enunciado: "Ana gastou $\\frac{1}{3}$ do salário com aluguel e $\\frac{1}{4}$ com mercado. Sobraram 1.500 reais. Qual é o salário, em reais?",
+      rotulo: "Salário (reais)",
+      resposta: "3600",
+      resolucao: [
+        { explicacao: "As duas frações são do total, então se somam.", conta: "\\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}" },
+        { explicacao: "Sobram $\\frac{5}{12}$ do salário.", conta: "\\frac{5}{12}x = 1500" },
+        { explicacao: "Resolva.", conta: "x = \\frac{1500 \\cdot 12}{5} = 3600" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 50,
+    },
+    {
+      id: "problemas-1-grau-fixacao-5",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "Num estacionamento há 25 veículos, entre carros e motos, num total de 80 rodas. Quantas são as motos?",
+      opcoes: ["$10$", "$15$", "$20$", "$5$"],
+      correta: 0,
+      resolucao: [
+        { explicacao: "Monte o sistema.", conta: "c + m = 25,\\quad 4c + 2m = 80" },
+        { explicacao: "Divida a segunda por 2 e subtraia a primeira.", conta: "2c + m - (c + m) = 40 - 25 \\implies c = 15" },
+        { explicacao: "Ache as motos. Confira: $4 \\cdot 15 + 2 \\cdot 10 = 80$.", conta: "m = 25 - 15 = 10" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 50,
+    },
+    {
+      id: "problemas-1-grau-fixacao-6",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "A torneira A enche um tanque em 4 horas e a torneira B, em 12 horas. Abertas juntas, em quanto tempo enchem o tanque?",
+      opcoes: ["$8$ h", "$3$ h", "$16$ h", "$6$ h"],
+      correta: 1,
+      resolucao: [
+        { explicacao: "Por hora, A enche $\\frac{1}{4}$ e B enche $\\frac{1}{12}$ do tanque.", conta: "\\frac{1}{4} + \\frac{1}{12} = \\frac{3}{12} + \\frac{1}{12} = \\frac{1}{3}" },
+        { explicacao: "Juntas enchem um terço por hora.", conta: "t = 3 \\text{ h}" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 45,
+    },
+    {
+      id: "problemas-1-grau-revisao-1",
+      serie: "revisao",
+      tipo: "numerica",
+      enunciado:
+        "Um comerciante mistura arroz de 4 reais o quilo com arroz de 6 reais o quilo para obter 50 kg de mistura a 5,20 reais o quilo. Quantos quilos do arroz mais caro ele usa?",
+      rotulo: "Quilos",
+      resposta: "30",
+      resolucao: [
+        { explicacao: "Sejam $x$ os quilos do mais barato e $y$ os do mais caro. Quantidade e valor da mistura.", conta: "x + y = 50,\\quad 4x + 6y = 50 \\cdot 5{,}2 = 260" },
+        { explicacao: "Substitua $x = 50 - y$.", conta: "200 - 4y + 6y = 260" },
+        { explicacao: "Resolva.", conta: "2y = 60 \\implies y = 30" },
+        { explicacao: "Confira: $4 \\cdot 20 + 6 \\cdot 30 = 80 + 180 = 260$.", conta: "260 = 260" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 90,
+    },
+    {
+      id: "problemas-1-grau-revisao-2",
+      serie: "revisao",
+      tipo: "multipla",
+      enunciado: "Ana é 6 anos mais velha que Bia. Há 4 anos, a idade de Ana era o dobro da idade de Bia. Quantos anos Ana tem hoje?",
+      opcoes: ["$10$", "$12$", "$8$", "$16$"],
+      correta: 3,
+      resolucao: [
+        { explicacao: "Com Bia tendo $b$ anos hoje, Ana tem $b + 6$. Há 4 anos, subtraia 4 de cada.", conta: "(b + 6) - 4 = 2(b - 4)" },
+        { explicacao: "Resolva.", conta: "b + 2 = 2b - 8 \\implies b = 10" },
+        { explicacao: "Ana tem $10 + 6$. Confira: há 4 anos, 12 e 6.", conta: "16" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 70,
+    },
+    {
+      id: "problemas-1-grau-revisao-3",
+      serie: "revisao",
+      tipo: "multipla",
+      enunciado:
+        "Maria leu $\\frac{1}{4}$ de um livro no primeiro dia e $\\frac{2}{3}$ do restante no segundo. Ainda faltam 50 páginas. Quantas páginas tem o livro?",
+      opcoes: ["$600$", "$150$", "$200$", "$400$"],
+      correta: 2,
+      resolucao: [
+        { explicacao: "Após o primeiro dia, restam $\\frac{3}{4}x$. Lendo $\\frac{2}{3}$ disso, fica $\\frac{1}{3}$ do resto.", conta: "\\frac{1}{3} \\cdot \\frac{3}{4}x = \\frac{1}{4}x" },
+        { explicacao: "Iguale ao que falta.", conta: "\\frac{1}{4}x = 50 \\implies x = 200" },
+        { explicacao: "Confira: lê 50, restam 150; lê 100, restam 50.", conta: "50 = 50" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 75,
+    },
+    {
+      id: "problemas-1-grau-revisao-4",
+      serie: "revisao",
+      tipo: "numerica",
+      enunciado:
+        "Num número de dois algarismos, o algarismo das dezenas é o dobro do das unidades. Trocando a ordem dos algarismos, o número diminui 36. Qual é o número?",
+      rotulo: "Número",
+      resposta: "84",
+      resolucao: [
+        { explicacao: "Com dezena $d$ e unidade $u$, o número é $10d + u$ e o invertido é $10u + d$.", conta: "(10d + u) - (10u + d) = 36" },
+        { explicacao: "Simplifique.", conta: "9d - 9u = 36 \\implies d - u = 4" },
+        { explicacao: "Use $d = 2u$.", conta: "2u - u = 4 \\implies u = 4,\\ d = 8" },
+        { explicacao: "Confira: $84 - 48 = 36$.", conta: "84" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 90,
+    },
+    {
+      id: "problemas-1-grau-desafio-1",
+      serie: "desafio",
+      tipo: "numerica",
+      enunciado:
+        "João faz um serviço sozinho em 12 dias e Pedro, em 18 dias. Eles trabalham juntos por 4 dias e então João sai. Em quantos dias Pedro termina o que falta, sozinho?",
+      rotulo: "Dias",
+      resposta: "8",
+      resolucao: [
+        { explicacao: "Ritmo dos dois juntos, por dia.", conta: "\\frac{1}{12} + \\frac{1}{18} = \\frac{3}{36} + \\frac{2}{36} = \\frac{5}{36}" },
+        { explicacao: "Em 4 dias fazem $\\frac{20}{36} = \\frac{5}{9}$ do serviço. Falta $\\frac{4}{9}$.", conta: "1 - \\frac{5}{9} = \\frac{4}{9}" },
+        { explicacao: "Pedro faz $\\frac{1}{18}$ por dia.", conta: "\\frac{4}{9} \\div \\frac{1}{18} = \\frac{4}{9} \\cdot 18 = 8" },
+      ],
+      dificuldade: 3,
+      tempoReferenciaSeg: 120,
+    },
+    {
+      id: "problemas-1-grau-desafio-2",
+      serie: "desafio",
+      tipo: "multipla",
+      enunciado:
+        "Quantos litros de água devem ser acrescentados a 20 litros de uma solução com 30% de álcool para que a concentração de álcool passe a ser 24%?",
+      opcoes: ["$6$ L", "$4$ L", "$5$ L", "$25$ L"],
+      correta: 2,
+      resolucao: [
+        { explicacao: "A quantidade de álcool não muda ao acrescentar água.", conta: "0{,}30 \\cdot 20 = 6 \\text{ L de álcool}" },
+        { explicacao: "Com $x$ litros de água, o volume total passa a $20 + x$.", conta: "\\frac{6}{20 + x} = 0{,}24" },
+        { explicacao: "Resolva.", conta: "20 + x = \\frac{6}{0{,}24} = 25 \\implies x = 5" },
+      ],
+      dificuldade: 3,
+      tempoReferenciaSeg: 100,
+    },
+  ],
+};
+
+export default conceito;
