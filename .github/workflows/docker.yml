@@ -9,7 +9,7 @@ on:
 
 jobs:
   vps:
-    uses: wenderu00/workflows/.github/workflows/docker-vps.yml@v1.1
+    uses: wenderu00/workflows/.github/workflows/docker-vps.yml@v1.2
     permissions:
       contents: read
       packages: write

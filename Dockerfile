@@ -1,4 +1,4 @@
-# Build estático do Next (out/) servido por Caddy. NEXT_PUBLIC_BASE_PATH vem do workflow
+# Build estático do Next (out/) servido por nginx. NEXT_PUBLIC_BASE_PATH vem do workflow
 # docker.yml (ex.: /algebrico na VPS); vazio, o site fica na raiz.
 ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-alpine AS build
@@ -9,8 +9,9 @@ COPY . .
 ARG NEXT_PUBLIC_BASE_PATH=""
 ENV NEXT_PUBLIC_BASE_PATH=$NEXT_PUBLIC_BASE_PATH
 RUN npm run build
+# .gz ao lado de cada arquivo de texto, servidos pelo gzip_static do nginx.
+RUN find out -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.txt' -o -name '*.json' -o -name '*.svg' \) -size +1k -exec gzip -9 -k {} +
 
-FROM caddy:2-alpine
-COPY docker/Caddyfile /etc/caddy/Caddyfile
-COPY --from=build /app/out /srv
-EXPOSE 80
+FROM nginx:stable-alpine-slim
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/out /usr/share/nginx/html
