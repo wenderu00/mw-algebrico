@@ -20,6 +20,6 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@marcio": "https://wenderu00.github.io/mwds/r/{name}.json"
+    "@marcio": "https://mwds.marciowendell.com.br/r/{name}.json"
   }
 }

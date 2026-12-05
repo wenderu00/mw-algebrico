@@ -1,5 +1,5 @@
 # Build estático do Next (out/) servido por nginx. NEXT_PUBLIC_BASE_PATH vem do workflow
-# docker.yml (ex.: /algebrico na VPS); vazio, o site fica na raiz.
+# docker.yml; vazio (como na VPS, que usa um subdomínio por projeto), o site fica na raiz.
 ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-alpine AS build
 WORKDIR /app
