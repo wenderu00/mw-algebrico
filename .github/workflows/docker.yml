@@ -1,6 +1,6 @@
 name: Docker image
 
-# Imagem para a VPS em http://IP/algebrico/ (rotas no repo wenderu00/vps). Workflow em
+# Imagem para a VPS em https://algebrico.marciowendell.com.br/, sem basePath (rotas no repo wenderu00/vps). Workflow em
 # wenderu00/workflows; secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY.
 on:
   push:
@@ -15,5 +15,5 @@ jobs:
       packages: write
     with:
       servico: algebrico
-      base-path: /algebrico
+      base-path: ""
     secrets: inherit
