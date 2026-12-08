@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
 import { SiteShell } from "@/components/shell/site-shell";
+import { Clarity } from "@/components/ui/clarity";
 import { MotionProvider } from "@/components/ui/motion-provider";
 import { ThemeScript } from "@/components/ui/theme-toggle";
 import { Toaster } from "@/components/ui/toast";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </TooltipProvider>
           <Toaster />
         </MotionProvider>
+        <Clarity id="zpl0npdk51" dominio="algebrico.marciowendell.com.br" />
       </body>
     </html>
   );

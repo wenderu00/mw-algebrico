@@ -120,7 +120,12 @@ export default function Inicio() {
         </section>
       </div>
 
-      <Footer copyright="mw algébrico · álgebra elementar para concursos" backToTop={{ href: "#conteudo" }} />
+      <Footer copyright="mw algébrico · álgebra elementar para concursos" backToTop={{ href: "#conteudo" }}>
+        <p className="max-w-prose text-sm text-ink-muted">
+          Este site não usa cookies. Usa o Microsoft Clarity, que registra cliques, rolagem e uma gravação da navegação, para entender como as páginas
+          são usadas; esses dados vão para a Microsoft.
+        </p>
+      </Footer>
     </div>
   );
 }

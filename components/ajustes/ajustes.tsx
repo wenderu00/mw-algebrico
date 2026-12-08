@@ -336,6 +336,15 @@ export function Ajustes() {
       <Secao titulo="Dados" descricao="Seu histórico fica no localStorage. Faça backup para levar a outro navegador.">
         <Dados />
       </Secao>
+      <Secao titulo="Privacidade" descricao="O que sai do seu navegador.">
+        <div data-testid="aviso-privacidade" className="flex flex-col gap-2 text-sm text-ink-soft">
+          <p>O site não usa cookies e não tem contas. O histórico de exercícios fica só neste navegador.</p>
+          <p>
+            Para entender como as páginas são usadas, o site usa o Microsoft Clarity, que registra cliques, rolagem e uma gravação da navegação. Esses
+            dados vão para a Microsoft.
+          </p>
+        </div>
+      </Secao>
       <Secao titulo="Ajuda" descricao="Reveja a apresentação do site ou os atalhos.">
         <div className="flex flex-wrap gap-3">
           <Button variant="secondary" onClick={shell.abrirTour}>
