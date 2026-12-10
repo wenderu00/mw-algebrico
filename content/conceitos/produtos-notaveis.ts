@@ -48,6 +48,18 @@ const conceito: Conceito = {
       destaque: "(a+b)(a-b) = a^2 - b^2",
     },
     {
+      id: "stevin-trinomio",
+      titulo: "Produto de Stevin e quadrado do trinômio",
+      paragrafos: [
+        "Quando dois binômios têm o mesmo primeiro termo, $(x+a)(x+b)$, o resultado é $x^2$, mais a soma dos segundos termos vezes $x$, mais o produto deles. Esse é o produto de Stevin.",
+        "Exemplo rápido: $(x+5)(x-2) = x^2 + (5-2)x + 5 \\cdot (-2) = x^2 + 3x - 10$. Os sinais entram junto com os números.",
+        "Para elevar um trinômio ao quadrado, some os quadrados dos três termos e mais o dobro de cada par possível. São três pares: $ab$, $ac$ e $bc$.",
+        "$$(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$$",
+      ],
+      destaque: "(x+a)(x+b) = x^2 + (a+b)x + ab",
+      dica: "Lido ao contrário, o produto de Stevin é a fatoração por soma e produto.",
+    },
+    {
       id: "cubos",
       titulo: "Cubo da soma e da diferença",
       paragrafos: [
@@ -92,6 +104,18 @@ const conceito: Conceito = {
       ],
       resposta: "$x^2 - 4y^2$",
     },
+    {
+      id: "ex-4",
+      titulo: "Quadrado de um trinômio",
+      enunciado: "Desenvolva $(x + 2y - 3)^2$.",
+      passos: [
+        { explicacao: "Os três termos são $x$, $2y$ e $-3$. O sinal fica com o termo.", conta: "a = x,\\quad b = 2y,\\quad c = -3" },
+        { explicacao: "Quadrados dos três termos.", conta: "x^2 + 4y^2 + 9" },
+        { explicacao: "Dobro de cada par.", conta: "2 \\cdot x \\cdot 2y = 4xy,\\quad 2 \\cdot x \\cdot (-3) = -6x,\\quad 2 \\cdot 2y \\cdot (-3) = -12y" },
+        { explicacao: "Junte tudo.", conta: "x^2 + 4y^2 + 9 + 4xy - 6x - 12y" },
+      ],
+      resposta: "$x^2 + 4y^2 + 9 + 4xy - 6x - 12y$",
+    },
   ],
   errosComuns: [
     {
@@ -108,6 +132,11 @@ const conceito: Conceito = {
       errado: "$(2x)^2 = 2x^2$",
       certo: "$(2x)^2 = 4x^2$",
       porque: "O expoente vale para o coeficiente também: $(2x)^2 = 2^2 \\cdot x^2$.",
+    },
+    {
+      errado: "$(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc$",
+      certo: "$(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$",
+      porque: "São três pares de termos, e cada um gera um dobro. O par $ac$ é o que costuma ser esquecido.",
     },
   ],
   exercicios: [
@@ -191,6 +220,35 @@ const conceito: Conceito = {
       ],
       dificuldade: 2,
       tempoReferenciaSeg: 60,
+    },
+    {
+      id: "produtos-notaveis-fixacao-7",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "O produto $(x+4)(x-7)$ é igual a:",
+      opcoes: ["$x^2 + 3x - 28$", "$x^2 - 28$", "$x^2 - 3x - 28$", "$x^2 - 3x + 28$", "$x^2 - 11x - 28$"],
+      correta: 2,
+      resolucao: [
+        { explicacao: "Produto de Stevin com $a = 4$ e $b = -7$.", conta: "x^2 + (4 + (-7))x + 4 \\cdot (-7)" },
+        { explicacao: "Simplifique.", conta: "x^2 - 3x - 28" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 35,
+    },
+    {
+      id: "produtos-notaveis-fixacao-8",
+      serie: "fixacao",
+      tipo: "numerica",
+      enunciado: "Se $a + b + c = 10$ e $ab + ac + bc = 31$, quanto vale $a^2 + b^2 + c^2$?",
+      rotulo: "Valor",
+      resposta: "38",
+      resolucao: [
+        { explicacao: "Parta do quadrado do trinômio.", conta: "(a+b+c)^2 = a^2 + b^2 + c^2 + 2(ab + ac + bc)" },
+        { explicacao: "Substitua os valores dados.", conta: "100 = a^2 + b^2 + c^2 + 2 \\cdot 31" },
+        { explicacao: "Isole.", conta: "a^2 + b^2 + c^2 = 100 - 62 = 38" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 50,
     },
     {
       id: "produtos-notaveis-revisao-1",

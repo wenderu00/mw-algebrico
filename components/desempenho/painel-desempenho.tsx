@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumn, Target } from "lucide-react";
+import { ChartColumn, Lightbulb, Target } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -19,19 +19,26 @@ import { Meter } from "@/components/ui/meter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { conceitos, conceitosDoBloco, totalExercicios } from "@/content";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { conceitoPorSlug, conceitos, conceitosDoBloco, exercicioPorId, totalExercicios } from "@/content";
 import { blocos, type Bloco } from "@/content/tipos";
 import { useHidratado, useTentativas } from "@/lib/desempenho/armazenamento";
 import {
+  agrupar,
   classificar,
+  distribuicaoRitmo,
   formatarPct,
   formatarTempo,
+  origemDe,
+  origemRotulo,
+  prerequisitosFracos,
   resumir,
   statusDoConceito,
+  statusRotulo,
   ultimasPorExercicio,
   type Classe,
 } from "@/lib/desempenho/metricas";
-import type { Tentativa } from "@/lib/desempenho/tipos";
+import type { Origem, Tentativa } from "@/lib/desempenho/tipos";
 
 /** Ordem de gravidade para os pontos de atenção. Domínio fica de fora. */
 const gravidade: Partial<Record<Classe, number>> = { revisar: 0, impreciso: 1, lento: 2 };
@@ -51,6 +58,7 @@ export function PainelDesempenho() {
   const todas = useTentativas();
   const [periodo, setPeriodo] = useState<DateRange | null>(null);
   const [conceitoFiltro, setConceitoFiltro] = useState("");
+  const [origemFiltro, setOrigemFiltro] = useState<Origem | "todas">("todas");
 
   if (!hidratado) {
     return (
@@ -84,8 +92,10 @@ export function PainelDesempenho() {
     );
   }
 
-  const tentativas = todas.filter((t) => noPeriodo(t, periodo) && (!conceitoFiltro || t.conceito === conceitoFiltro));
-  const filtrando = !!periodo?.from || !!conceitoFiltro;
+  const tentativas = todas.filter(
+    (t) => noPeriodo(t, periodo) && (!conceitoFiltro || t.conceito === conceitoFiltro) && (origemFiltro === "todas" || origemDe(t) === origemFiltro),
+  );
+  const filtrando = !!periodo?.from || !!conceitoFiltro || origemFiltro !== "todas";
   const comDados = conceitos.filter((c) => todas.some((t) => t.conceito === c.slug));
 
   return (
@@ -104,12 +114,29 @@ export function PainelDesempenho() {
             emptyText="Nenhum conceito encontrado"
           />
         </FormField>
+        <FormField label="Origem">
+          <ToggleGroup
+            type="single"
+            aria-label="Filtrar por origem da resposta"
+            value={origemFiltro}
+            onValueChange={(v: string) => v && setOrigemFiltro(v as Origem | "todas")}
+            className="max-w-full overflow-x-auto"
+          >
+            <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
+            {(Object.keys(origemRotulo) as Origem[]).map((o) => (
+              <ToggleGroupItem key={o} value={o}>
+                {origemRotulo[o]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </FormField>
         {filtrando && (
           <Button
             variant="ghost"
             onClick={() => {
               setPeriodo(null);
               setConceitoFiltro("");
+              setOrigemFiltro("todas");
             }}
           >
             Limpar filtros
@@ -125,13 +152,14 @@ export function PainelDesempenho() {
           description="Amplie o período ou escolha outro conceito."
         />
       ) : (
-        <Conteudo tentativas={tentativas} />
+        <Conteudo tentativas={tentativas} todas={todas} />
       )}
     </div>
   );
 }
 
-function Conteudo({ tentativas }: { tentativas: Tentativa[] }) {
+/** `todas` (sem filtro) decide o domínio dos pré-requisitos, que não depende do período escolhido. */
+function Conteudo({ tentativas, todas }: { tentativas: Tentativa[]; todas: Tentativa[] }) {
   const ultimas = ultimasPorExercicio(tentativas);
   const geral = resumir(ultimas);
   const status = conceitos.map((c) => ({ conceito: c, status: statusDoConceito(c.slug, tentativas) }));
@@ -203,6 +231,7 @@ function Conteudo({ tentativas }: { tentativas: Tentativa[] }) {
                       {formatarPct(resumo.acertoPct)} de acerto, ritmo {formatarRitmo(resumo.ritmo)}.
                     </CardDescription>
                   </CardHeader>
+                  <CausaProvavel prerequisitos={conceito.prerequisitos} todas={todas} />
                   <Button asChild variant="secondary" size="sm" className="mt-auto w-fit">
                     <Link href={`/conceitos/${conceito.slug}/#praticar`}>
                       <Target aria-hidden="true" />
@@ -220,6 +249,7 @@ function Conteudo({ tentativas }: { tentativas: Tentativa[] }) {
         <TabsList aria-label="Detalhes do desempenho">
           <TabsTrigger value="geral">Visão geral</TabsTrigger>
           <TabsTrigger value="blocos">Por bloco</TabsTrigger>
+          <TabsTrigger value="diagnostico">Diagnóstico</TabsTrigger>
           <TabsTrigger value="tentativas">Tentativas</TabsTrigger>
           <TabsTrigger value="historico">Histórico</TabsTrigger>
         </TabsList>
@@ -279,6 +309,10 @@ function Conteudo({ tentativas }: { tentativas: Tentativa[] }) {
           </ul>
         </TabsContent>
 
+        <TabsContent value="diagnostico">
+          <Diagnostico ultimas={ultimas} tentativas={tentativas} todas={todas} />
+        </TabsContent>
+
         <TabsContent value="tentativas">
           <TabelaTentativas tentativas={tentativas} />
         </TabsContent>
@@ -288,5 +322,158 @@ function Conteudo({ tentativas }: { tentativas: Tentativa[] }) {
         </TabsContent>
       </Tabs>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function CausaProvavel({ prerequisitos, todas }: { prerequisitos: string[]; todas: Tentativa[] }) {
+  const [causa] = prerequisitosFracos(prerequisitos, todas);
+  if (!causa) return null;
+  const titulo = conceitoPorSlug(causa.slug)?.titulo ?? causa.slug;
+  return (
+    <p className="flex items-start gap-2 text-sm text-ink-soft">
+      <Lightbulb aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning-text" />
+      <span>
+        Causa provável: o pré-requisito{" "}
+        <Link href={`/conceitos/${causa.slug}/`} className="text-accent-text underline underline-offset-4">
+          {titulo}
+        </Link>{" "}
+        {causa.status === "nao-iniciado" ? "ainda não foi estudado" : `está em estudo (${formatarPct(causa.resumo.acertoPct)} de acerto)`}.
+      </span>
+    </p>
+  );
+}
+
+const rotuloNivel = { 1: "Nível 1", 2: "Nível 2", 3: "Nível 3" } as const;
+const rotuloTipo = { multipla: "Múltipla escolha", numerica: "Resposta numérica" } as const;
+
+function Diagnostico({ ultimas, tentativas, todas }: { ultimas: Tentativa[]; tentativas: Tentativa[]; todas: Tentativa[] }) {
+  const meta = (t: Tentativa) => exercicioPorId(t.exercicioId)?.exercicio;
+  const porNivel = agrupar(ultimas, (t) => meta(t)?.dificuldade, [1, 2, 3] as const).filter((x) => x.resumo.total > 0);
+  const porTipo = agrupar(ultimas, (t) => meta(t)?.tipo, ["multipla", "numerica"] as const).filter((x) => x.resumo.total > 0);
+  const porOrigem = agrupar(tentativas, origemDe, ["conceito", "simulado", "revisao"] as const).filter((x) => x.resumo.total > 0);
+  const ritmo = distribuicaoRitmo(tentativas);
+
+  const linha = (rotulo: string, r: ReturnType<typeof resumir>) => ({
+    grupo: rotulo,
+    acerto: Math.round(r.acertoPct ?? 0),
+    ritmo: Math.round((r.ritmo ?? 0) * 100),
+  });
+
+  const estudados = conceitos.filter((c) => todas.some((t) => t.conceito === c.slug));
+  const causas = estudados
+    .map((c) => {
+      const r = resumir(ultimasPorExercicio(todas.filter((t) => t.conceito === c.slug)));
+      const cl = classificar(r);
+      return { conceito: c, classe: cl, causas: cl && (cl.classe === "revisar" || cl.classe === "impreciso") ? prerequisitosFracos(c.prerequisitos, todas) : [] };
+    })
+    .filter((x) => x.causas.length > 0);
+
+  return (
+    <div className="flex flex-col gap-10">
+      <p className="max-w-measure text-ink-soft">
+        Acerto e ritmo cruzados com o tipo de questão. Ritmo em % do tempo de referência: abaixo de 100% é mais rápido que a referência.
+      </p>
+      <div className="grid gap-10 lg:grid-cols-2">
+        <Chart
+          kind="bar"
+          title="Por dificuldade"
+          description="Última resposta de cada exercício."
+          data={porNivel.map((x) => linha(rotuloNivel[x.chave], x.resumo))}
+          categoryKey="grupo"
+          series={[
+            { key: "acerto", label: "Acerto" },
+            { key: "ritmo", label: "Ritmo" },
+          ]}
+          unit="%"
+        />
+        <Chart
+          kind="bar"
+          title="Por tipo de questão"
+          description="Na numérica não há alternativa para eliminar: a conta precisa sair inteira."
+          data={porTipo.map((x) => linha(rotuloTipo[x.chave], x.resumo))}
+          categoryKey="grupo"
+          series={[
+            { key: "acerto", label: "Acerto" },
+            { key: "ritmo", label: "Ritmo" },
+          ]}
+          unit="%"
+        />
+        <Chart
+          kind="bar"
+          title="Distribuição do tempo"
+          description="Quantas respostas caem em cada faixa do tempo de referência, e quantas delas acertaram."
+          data={ritmo.map((f) => ({ faixa: f.rotulo, respostas: f.total, acertos: f.acertos }))}
+          categoryKey="faixa"
+          series={[
+            { key: "respostas", label: "Respostas" },
+            { key: "acertos", label: "Acertos" },
+          ]}
+        />
+        {porOrigem.length > 1 ? (
+          <Chart
+            kind="bar"
+            title="Prática, simulado e revisão"
+            description="Todas as respostas de cada origem. Se o simulado fica bem abaixo da prática, falta segurança fora do contexto do conceito."
+            data={porOrigem.map((x) => linha(origemRotulo[x.chave], x.resumo))}
+            categoryKey="grupo"
+            series={[
+              { key: "acerto", label: "Acerto" },
+              { key: "ritmo", label: "Ritmo" },
+            ]}
+            unit="%"
+          />
+        ) : (
+          <EmptyState
+            headingLevel="h3"
+            comment="só uma origem"
+            title="Compare prática e prova"
+            description="Faça um simulado ou uma revisão para comparar o acerto fora da página do conceito."
+            actions={
+              <Button asChild variant="secondary" size="sm">
+                <Link href="/simulado/">Fazer um simulado</Link>
+              </Button>
+            }
+          />
+        )}
+      </div>
+
+      <section aria-labelledby="causas-titulo" className="flex flex-col gap-4">
+        <h3 id="causas-titulo" className="font-display text-lead font-extrabold text-ink">
+          Causas prováveis
+        </h3>
+        {causas.length === 0 ? (
+          <p className="text-ink-soft">Nenhum conceito fraco com pré-requisito pendente. Bom sinal: a base está firme.</p>
+        ) : (
+          <ul className="grid gap-4 md:grid-cols-2">
+            {causas.map(({ conceito, classe, causas: lista }) => (
+              <li key={conceito.slug}>
+                <Card className="h-full gap-3 p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={classe!.tom}>{classe!.rotulo}</Badge>
+                    <span className="font-medium text-ink">{conceito.titulo}</span>
+                  </div>
+                  <p className="text-sm text-ink-soft">Antes de insistir aqui, firme:</p>
+                  <ul className="flex flex-col gap-1 text-sm">
+                    {lista.map((c) => (
+                      <li key={c.slug} className="flex flex-wrap items-center gap-2">
+                        <Link href={`/conceitos/${c.slug}/`} className="text-accent-text underline underline-offset-4">
+                          {conceitoPorSlug(c.slug)?.titulo ?? c.slug}
+                        </Link>
+                        <span className="font-mono text-mono-xs text-ink-muted">
+                          {statusRotulo[c.status].toLowerCase()}
+                          {c.resumo.total > 0 ? ` · ${formatarPct(c.resumo.acertoPct)}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
   );
 }

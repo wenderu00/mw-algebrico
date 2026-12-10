@@ -29,7 +29,7 @@ export function resumirConceitos(lista: Conceito[]): ConceitoResumo[] {
   }));
 }
 
-export const ordemDosBlocos: Bloco[] = ["numeros", "expressoes", "equacoes", "funcoes"];
+export const ordemDosBlocos: Bloco[] = ["numeros", "aritmetica", "geometria", "expressoes", "equacoes", "funcoes"];
 
 /** Busca sem diferenciar acentos nem maiúsculas. */
 export function normalizar(texto: string): string {

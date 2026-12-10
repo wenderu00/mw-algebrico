@@ -8,7 +8,7 @@ import { conceitos } from "@/content";
 
 export const metadata: Metadata = {
   title: "Catálogo",
-  description: "Os 20 conceitos de álgebra elementar, por bloco, nível e status de estudo.",
+  description: `Os ${conceitos.length} conceitos de aritmética e álgebra, por bloco, nível e status de estudo.`,
 };
 
 export default function PaginaCatalogo() {

@@ -1,6 +1,6 @@
 import type { Serie } from "@/content/tipos";
 
-import type { Tentativa } from "./tipos";
+import type { Origem, Tentativa } from "./tipos";
 
 export type Resumo = {
   total: number;
@@ -116,12 +116,30 @@ export function desafioLiberado(slug: string, tentativas: Tentativa[]): boolean 
   return r.total >= 3 && (r.acertoPct ?? 0) >= 70;
 }
 
+export function origemDe(t: Tentativa): Origem {
+  return t.origem ?? "conceito";
+}
+
+export const origemRotulo: Record<Origem, string> = {
+  conceito: "Prática",
+  simulado: "Simulado",
+  revisao: "Revisão de erros",
+};
+
 /** Agrupa por sessão, em ordem cronológica. */
 export function sessoes(tentativas: Tentativa[]) {
   const mapa = new Map<string, Tentativa[]>();
   for (const t of tentativas) mapa.set(t.sessaoId, [...(mapa.get(t.sessaoId) ?? []), t]);
   return [...mapa.entries()]
-    .map(([id, ts]) => ({ id, conceito: ts[0].conceito, serie: ts[0].serie, inicio: ts[0].data, tentativas: ts, resumo: resumir(ts) }))
+    .map(([id, ts]) => ({
+      id,
+      conceito: ts[0].conceito,
+      serie: ts[0].serie,
+      origem: origemDe(ts[0]),
+      inicio: ts[0].data,
+      tentativas: ts,
+      resumo: resumir(ts),
+    }))
     .sort((a, b) => a.inicio.localeCompare(b.inicio));
 }
 
@@ -144,4 +162,53 @@ export function formatarRelogio(ms: number): string {
 
 export function formatarPct(pct: number | null): string {
   return pct === null ? "sem dados" : `${Math.round(pct)}%`;
+}
+
+/* ---------------------------------------------------------------- diagnóstico */
+
+/** Resumo por chave, na ordem de `ordem`. Tentativas cuja chave é undefined ficam de fora. */
+export function agrupar<K extends string | number>(tentativas: Tentativa[], chave: (t: Tentativa) => K | undefined, ordem: readonly K[]) {
+  return ordem.map((k) => ({ chave: k, resumo: resumir(tentativas.filter((t) => chave(t) === k)) }));
+}
+
+export type FaixaRitmo = { id: string; rotulo: string; ate: number };
+
+/** Faixas de tempo gasto em relação à referência do exercício. */
+export const faixasRitmo: FaixaRitmo[] = [
+  { id: "muito-rapido", rotulo: "até 50%", ate: 0.5 },
+  { id: "no-ritmo", rotulo: "50% a 100%", ate: 1 },
+  { id: "pouco-lento", rotulo: "100% a 150%", ate: 1.5 },
+  { id: "lento", rotulo: "150% a 200%", ate: 2 },
+  { id: "muito-lento", rotulo: "mais de 200%", ate: Infinity },
+];
+
+/** Quantas respostas caem em cada faixa de ritmo, e quantas delas acertaram. */
+export function distribuicaoRitmo(tentativas: Tentativa[]) {
+  const linhas = faixasRitmo.map((f) => ({ ...f, total: 0, acertos: 0 }));
+  for (const t of tentativas) {
+    if (t.tempoRefMs <= 0) continue;
+    const r = t.tempoMs / t.tempoRefMs;
+    const linha = linhas.find((l) => r <= l.ate)!;
+    linha.total++;
+    if (t.acertou) linha.acertos++;
+  }
+  return linhas;
+}
+
+export type CausaProvavel = { slug: string; status: StatusConceito; resumo: Resumo; classe: Classificacao | null };
+
+const pesoStatus: Record<StatusConceito, number> = { "nao-iniciado": 1, "em-estudo": 0, dominado: 2 };
+
+/**
+ * Pré-requisitos ainda não dominados de um conceito: a causa provável quando ele vai mal.
+ * Primeiro os que estão em estudo com pior acerto, depois os nunca estudados.
+ */
+export function prerequisitosFracos(prerequisitos: string[], tentativas: Tentativa[]): CausaProvavel[] {
+  return prerequisitos
+    .map((slug) => {
+      const resumo = resumir(ultimasPorExercicio(tentativas.filter((t) => t.conceito === slug)));
+      return { slug, status: statusDoConceito(slug, tentativas), resumo, classe: classificar(resumo) };
+    })
+    .filter((c) => c.status !== "dominado")
+    .sort((a, b) => pesoStatus[a.status] - pesoStatus[b.status] || (a.resumo.acertoPct ?? 0) - (b.resumo.acertoPct ?? 0));
 }

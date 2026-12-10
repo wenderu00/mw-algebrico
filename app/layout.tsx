@@ -19,7 +19,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700
 
 export const metadata: Metadata = {
   title: { default: "MW Algébrico", template: "%s · MW Algébrico" },
-  description: "Catálogo de conceitos de álgebra elementar com exercícios cronometrados e análise de desempenho.",
+  description: "Aritmética e álgebra para concursos: conceitos, exercícios cronometrados, simulados, revisão de erros e análise de desempenho.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

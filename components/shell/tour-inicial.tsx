@@ -29,15 +29,15 @@ export function TourInicial({ open, onOpenChange }: { open: boolean; onOpenChang
     {
       placement: "center",
       title: "Boas-vindas ao MW Algébrico",
-      content: "Aqui você estuda álgebra elementar por conceitos, pratica com cronômetro e vê onde está perdendo pontos ou tempo.",
+      content: "Aqui você estuda aritmética e álgebra por conceitos, pratica com cronômetro, faz simulados e vê onde está perdendo pontos ou tempo.",
     },
     {
       target: desktop ? "[data-tour='navegacao']" : undefined,
       placement: desktop ? "right" : "center",
       title: "Navegação",
       content: desktop
-        ? "O catálogo reúne os 20 conceitos. A trilha mostra a ordem de estudo e o próximo passo recomendado."
-        : "Abra o menu no topo para ir ao catálogo, à trilha e ao seu desempenho.",
+        ? "O catálogo reúne todos os conceitos. A trilha mostra a ordem de estudo, o simulado testa vários de uma vez e a revisão traz de volta o que você errou."
+        : "Abra o menu no topo para ir ao catálogo, à trilha, ao simulado, à revisão e ao seu desempenho.",
     },
     {
       target: "[data-tour='paleta']",

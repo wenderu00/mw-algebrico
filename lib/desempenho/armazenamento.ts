@@ -93,8 +93,14 @@ export function useHidratado(): boolean {
 }
 
 export function registrarTentativa(t: Tentativa) {
+  registrarTentativas([t]);
+}
+
+/** Grava várias de uma vez (o simulado entrega a prova inteira no fim). */
+export function registrarTentativas(ts: Tentativa[]) {
+  if (ts.length === 0) return;
   const d = ler();
-  gravar({ ...d, tentativas: [...d.tentativas, t] });
+  gravar({ ...d, tentativas: [...d.tentativas, ...ts] });
 }
 
 export function atualizarPreferencias(p: Partial<Preferencias>) {

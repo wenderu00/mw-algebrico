@@ -56,6 +56,18 @@ const conceito: Conceito = {
       destaque: "\\frac{f(x)}{g(x)} \\ge 0 \\;\\Rightarrow\\; g(x) \\ne 0",
       dica: "Para conferir, teste um número de cada intervalo na expressão original.",
     },
+    {
+      id: "exponencial",
+      titulo: "Inequação exponencial que vira 1º ou 2º grau",
+      paragrafos: [
+        "Quando os dois lados são potências da mesma base $b$, compare só os expoentes. Com $b > 1$, a potência cresce junto com o expoente, então o sentido da desigualdade se mantém. Com $0 < b < 1$, a potência diminui quando o expoente aumenta, então o sentido se inverte.",
+        "Exemplo rápido: $2^{x^2 - 3x} < 2^{-2}$. A base $2$ é maior que 1, mantém o sentido: $x^2 - 3x < -2$, ou seja, $x^2 - 3x + 2 < 0$. Raízes $1$ e $2$ com $a > 0$, logo $1 < x < 2$.",
+        "Com base entre 0 e 1: $\\left(\\frac{1}{3}\\right)^{x - 1} > \\left(\\frac{1}{3}\\right)^{4}$ inverte o sentido e vira $x - 1 < 4$, uma inequação do 1º grau: $x < 5$.",
+        "Se as bases forem diferentes, escreva tudo como potência do mesmo número antes de comparar: $4^x = 2^{2x}$ e $\\frac{1}{8} = 2^{-3}$.",
+      ],
+      destaque: "b > 1:\\ b^{f} < b^{g} \\iff f < g \\qquad 0 < b < 1:\\ b^{f} < b^{g} \\iff f > g",
+      dica: "Na dúvida, teste: $\\left(\\frac{1}{2}\\right)^1 = 0{,}5$ e $\\left(\\frac{1}{2}\\right)^2 = 0{,}25$. Expoente maior, potência menor.",
+    },
   ],
   exemplos: [
     {
@@ -202,6 +214,36 @@ const conceito: Conceito = {
       ],
       dificuldade: 2,
       tempoReferenciaSeg: 40,
+    },
+    {
+      id: "inequacao-2-grau-fixacao-7",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "Qual é a solução de $3^{x^2 - 4x} < \\dfrac{1}{27}$?",
+      opcoes: ["$x < 1$ ou $x > 3$", "$-3 < x < -1$", "$1 < x < 3$", "$x > 3$"],
+      correta: 2,
+      resolucao: [
+        { explicacao: "Escreva $\\frac{1}{27}$ como potência de 3.", conta: "3^{x^2 - 4x} < 3^{-3}" },
+        { explicacao: "A base 3 é maior que 1: compare os expoentes mantendo o sentido.", conta: "x^2 - 4x < -3 \\Rightarrow x^2 - 4x + 3 < 0" },
+        { explicacao: "Raízes $1$ e $3$, com $a > 0$: negativa entre as raízes.", conta: "1 < x < 3" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 50,
+    },
+    {
+      id: "inequacao-2-grau-fixacao-8",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "Qual é a solução de $\\left(\\dfrac{1}{2}\\right)^{x^2 - 1} \\le \\dfrac{1}{256}$?",
+      opcoes: ["$x \\ge 3$", "$-3 \\le x \\le 3$", "$x < -3$ ou $x > 3$", "$x \\le -3$ ou $x \\ge 3$"],
+      correta: 3,
+      resolucao: [
+        { explicacao: "Escreva $\\frac{1}{256}$ como potência de $\\frac{1}{2}$.", conta: "\\left(\\tfrac{1}{2}\\right)^{x^2 - 1} \\le \\left(\\tfrac{1}{2}\\right)^{8}" },
+        { explicacao: "A base está entre 0 e 1: compare os expoentes invertendo o sentido.", conta: "x^2 - 1 \\ge 8 \\Rightarrow x^2 - 9 \\ge 0" },
+        { explicacao: "Raízes $\\pm 3$, com $a > 0$: não negativa fora das raízes e nas próprias raízes.", conta: "x \\le -3 \\quad\\text{ou}\\quad x \\ge 3" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 60,
     },
     {
       id: "inequacao-2-grau-revisao-1",

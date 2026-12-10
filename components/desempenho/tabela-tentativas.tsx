@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { conceitoPorSlug } from "@/content";
 import { series } from "@/content/tipos";
-import { formatarTempo } from "@/lib/desempenho/metricas";
+import { formatarTempo, origemDe, origemRotulo } from "@/lib/desempenho/metricas";
 import type { Tentativa } from "@/lib/desempenho/tipos";
 
 const colunas: DataTableColumn<Tentativa>[] = [
@@ -36,6 +36,12 @@ const colunas: DataTableColumn<Tentativa>[] = [
     header: "Série",
     cell: (t) => series[t.serie].nome,
     sortValue: (t) => series[t.serie].nome,
+  },
+  {
+    id: "origem",
+    header: "Origem",
+    cell: (t) => origemRotulo[origemDe(t)],
+    sortValue: (t) => origemRotulo[origemDe(t)],
   },
   {
     id: "resultado",

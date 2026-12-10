@@ -1,5 +1,8 @@
 import type { Serie } from "@/content/tipos";
 
+/** De onde veio a resposta: prática de um conceito, simulado misto ou fila de revisão de erros. */
+export type Origem = "conceito" | "simulado" | "revisao";
+
 /** Uma resposta confirmada a um exercício. */
 export type Tentativa = {
   exercicioId: string;
@@ -14,6 +17,8 @@ export type Tentativa = {
   data: string;
   /** Uma sessão = uma série iniciada em uma página de conceito. */
   sessaoId: string;
+  /** Ausente nas tentativas antigas, que vieram todas da prática de conceito. */
+  origem?: Origem;
 };
 
 export type Preferencias = {

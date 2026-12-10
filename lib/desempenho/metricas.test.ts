@@ -2,7 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import type { Serie } from "@/content/tipos";
 
-import { classificar, desafioLiberado, resumir, statusDoConceito, type Resumo } from "./metricas";
+import {
+  agrupar,
+  classificar,
+  desafioLiberado,
+  distribuicaoRitmo,
+  prerequisitosFracos,
+  resumir,
+  sessoes,
+  statusDoConceito,
+  type Resumo,
+} from "./metricas";
 import type { Tentativa } from "./tipos";
 
 const resumo = (acertoPct: number, ritmo: number | null): Resumo => ({ total: 10, acertos: acertoPct / 10, acertoPct, tempoMedioMs: 1000, ritmo });
@@ -99,5 +109,41 @@ describe("desafioLiberado", () => {
   it("ignora outras séries e outros conceitos", () => {
     expect(desafioLiberado("produtos-notaveis", lote(4, 4, "revisao"))).toBe(false);
     expect(desafioLiberado("fatoracao", lote(4, 4))).toBe(false);
+  });
+});
+
+describe("diagnóstico", () => {
+  it("distribui as respostas pelas faixas de ritmo", () => {
+    const ts = [
+      tentativa({ exercicioId: "a", tempoMs: 10_000, tempoRefMs: 30_000 }),
+      tentativa({ exercicioId: "b", tempoMs: 30_000, tempoRefMs: 30_000 }),
+      tentativa({ exercicioId: "c", tempoMs: 40_000, tempoRefMs: 30_000, acertou: false }),
+      tentativa({ exercicioId: "d", tempoMs: 90_000, tempoRefMs: 30_000 }),
+    ];
+    const d = distribuicaoRitmo(ts);
+    expect(d.map((f) => f.total)).toEqual([1, 1, 1, 0, 1]);
+    expect(d[2].acertos).toBe(0);
+  });
+
+  it("agrupa na ordem pedida e ignora chave ausente", () => {
+    const ts = [tentativa({ exercicioId: "a", serie: "revisao" }), tentativa({ exercicioId: "b", serie: "fixacao", acertou: false })];
+    const g = agrupar(ts, (t) => t.serie, ["fixacao", "revisao", "desafio"] as const);
+    expect(g.map((x) => x.resumo.total)).toEqual([1, 1, 0]);
+    expect(g[0].resumo.acertoPct).toBe(0);
+  });
+
+  it("aponta pré-requisitos não dominados, os em estudo com pior acerto primeiro", () => {
+    const bom = lote(8, 8, "fixacao", { conceito: "fracoes" });
+    const fraco = lote(4, 1, "fixacao", { conceito: "potenciacao" });
+    const causas = prerequisitosFracos(["fracoes", "potenciacao", "radiciacao"], [...bom, ...fraco]);
+    expect(causas.map((c) => [c.slug, c.status])).toEqual([
+      ["potenciacao", "em-estudo"],
+      ["radiciacao", "nao-iniciado"],
+    ]);
+  });
+
+  it("marca a origem das sessões, com prática como padrão", () => {
+    const ts = [tentativa({ exercicioId: "a", sessaoId: "x" }), tentativa({ exercicioId: "b", sessaoId: "y", origem: "simulado" })];
+    expect(sessoes(ts).map((s) => s.origem)).toEqual(["conceito", "simulado"]);
   });
 });
