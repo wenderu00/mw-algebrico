@@ -22,7 +22,8 @@ describe("montarSimulado", () => {
   it("só inclui desafio de conceito liberado", () => {
     const q = montarSimulado(conceitos, { blocos: ["aritmetica"], quantidade: 1000, desafioLiberado: (s) => s === "juros" }, aleatorioComSemente(3));
     const desafios = q.filter((x) => x.exercicio.serie === "desafio");
-    expect(desafios.length).toBe(2);
+    const desafiosDeJuros = conceitos.find((c) => c.slug === "juros")!.exercicios.filter((e) => e.serie === "desafio").length;
+    expect(desafios.length).toBe(desafiosDeJuros);
     expect(desafios.every((x) => x.conceito.slug === "juros")).toBe(true);
   });
 
