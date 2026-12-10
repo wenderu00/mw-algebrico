@@ -44,7 +44,8 @@ const passos = [
       </IconTile>
     ),
     title: "Analisar o desempenho",
-    description: "Como em O Algebrista, acerto e tempo se cruzam: domínio, seguro mas lento, rápido mas impreciso ou revisar.",
+    description:
+      "Acerto e tempo se cruzam: domínio, seguro mas lento, rápido mas impreciso ou revisar. Simulados de concurso medem a prova inteira e os erros voltam na revisão espaçada.",
   },
 ];
 
@@ -54,9 +55,9 @@ export default function Inicio() {
   return (
     <div className="-mx-4 -my-8 flex flex-col md:-mx-8">
       <Hero
-        kicker="álgebra elementar"
-        title="Álgebra no tempo da prova."
-        description="Vinte conceitos, de conjuntos numéricos a funções, no nível de ENEM, Colégio Naval e EPCAr. Entenda, pratique contra o relógio e veja onde ajustar."
+        kicker="aritmética e álgebra"
+        title="Matemática no tempo da prova."
+        description={`${conceitos.length} conceitos, de divisibilidade, porcentagem e juros até funções, no nível de ENEM e concursos. Entenda, pratique contra o relógio, faça simulados e veja onde ajustar.`}
         typing="// cada segundo conta"
         actions={
           <>
@@ -88,10 +89,10 @@ export default function Inicio() {
         <section className="flex flex-col gap-8">
           <Reveal>
             <SectionTitle index="02" kicker="blocos">
-              Quatro blocos, uma trilha
+              {`${ordemDosBlocos.length} blocos, uma trilha`}
             </SectionTitle>
           </Reveal>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ordemDosBlocos.map((b, i) => {
               const { icone: Icone, categoria } = visualDoBloco[b];
               const total = conceitosDoBloco(b).length;
@@ -120,7 +121,7 @@ export default function Inicio() {
         </section>
       </div>
 
-      <Footer copyright="mw algébrico · álgebra elementar para concursos" backToTop={{ href: "#conteudo" }}>
+      <Footer copyright="mw algébrico · aritmética e álgebra para concursos" backToTop={{ href: "#conteudo" }}>
         <p className="max-w-prose text-sm text-ink-muted">
           Este site não usa cookies. Usa o Microsoft Clarity, que registra cliques, rolagem e uma gravação da navegação, para entender como as páginas
           são usadas; esses dados vão para a Microsoft.

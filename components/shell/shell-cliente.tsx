@@ -3,7 +3,7 @@
 import { Keyboard } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { Fragment, Suspense, useMemo, useState, type ReactNode } from "react";
 
 import { AplicarDensidade } from "@/components/ajustes/densidade";
 import { visualDoBloco } from "@/components/catalogo/blocos-visual";
@@ -20,6 +20,7 @@ import {
   useAppShell,
 } from "@/components/ui/app-shell";
 import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { CommandPaletteTrigger } from "@/components/ui/command-palette";
 import { IconButton } from "@/components/ui/icon-button";
@@ -28,7 +29,8 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { blocos, type Bloco } from "@/content/tipos";
-import { atualizarPreferencias, useHidratado, usePreferencias } from "@/lib/desempenho/armazenamento";
+import { atualizarPreferencias, useHidratado, usePreferencias, useTentativas } from "@/lib/desempenho/armazenamento";
+import { filaDeRevisao } from "@/lib/desempenho/revisao";
 import { cn } from "@/lib/utils";
 
 import { DialogoAtalhos } from "./atalhos";
@@ -125,16 +127,18 @@ function Migalhas({ indice }: { indice: ConceitoResumo[] }) {
         {itens.map((item, i) => {
           const ultimo = i === itens.length - 1;
           return (
-            <BreadcrumbItem key={item.rotulo}>
-              {ultimo || !item.href ? (
-                <BreadcrumbPage className="truncate">{item.rotulo}</BreadcrumbPage>
-              ) : (
-                <BreadcrumbLink asChild>
-                  <Link href={item.href}>{item.rotulo}</Link>
-                </BreadcrumbLink>
-              )}
+            <Fragment key={item.rotulo}>
+              <BreadcrumbItem>
+                {ultimo || !item.href ? (
+                  <BreadcrumbPage className="truncate">{item.rotulo}</BreadcrumbPage>
+                ) : (
+                  <BreadcrumbLink asChild>
+                    <Link href={item.href}>{item.rotulo}</Link>
+                  </BreadcrumbLink>
+                )}
+              </BreadcrumbItem>
               {!ultimo && <BreadcrumbSeparator />}
-            </BreadcrumbItem>
+            </Fragment>
           );
         })}
       </BreadcrumbList>
@@ -160,6 +164,7 @@ export function ShellCliente({ indice, children }: { indice: ConceitoResumo[]; c
     [],
   );
 
+  const pendentes = usePendentesRevisao();
   const grupos = (["Estudar", "Acompanhar"] as const).map((grupo) => ({ grupo, itens: paginas.filter((p) => p.grupo === grupo) }));
 
   return (
@@ -177,6 +182,13 @@ export function ShellCliente({ indice, children }: { indice: ConceitoResumo[]; c
                     label={p.rotulo}
                     icon={<p.icone />}
                     active={paginaAtiva(pathname, p.href)}
+                    badge={
+                      p.href === "/revisao/" && pendentes > 0 ? (
+                        <Badge tone="warning" aria-label={`${pendentes} para revisar`}>
+                          {pendentes}
+                        </Badge>
+                      ) : undefined
+                    }
                     data-tour={p.href === "/desempenho/" ? "desempenho" : undefined}
                   >
                     <Link href={p.href} />
@@ -220,4 +232,11 @@ export function ShellCliente({ indice, children }: { indice: ConceitoResumo[]; c
       />
     </ShellContext.Provider>
   );
+}
+
+/** Quantos exercícios estão vencidos na fila de revisão (0 antes da hidratação). */
+function usePendentesRevisao() {
+  const hidratado = useHidratado();
+  const tentativas = useTentativas();
+  return useMemo(() => (hidratado ? filaDeRevisao(tentativas).pendentes.length : 0), [hidratado, tentativas]);
 }

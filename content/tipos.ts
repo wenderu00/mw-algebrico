@@ -4,10 +4,15 @@
  * (nem — nem –), seguindo o guia de escrita do MWDS.
  */
 
-export type Bloco = "numeros" | "expressoes" | "equacoes" | "funcoes";
+export type Bloco = "numeros" | "aritmetica" | "geometria" | "expressoes" | "equacoes" | "funcoes";
 
 export const blocos: Record<Bloco, { nome: string; descricao: string }> = {
   numeros: { nome: "Números", descricao: "A base: conjuntos, operações, frações, potências e raízes." },
+  aritmetica: {
+    nome: "Aritmética",
+    descricao: "Contas do dia a dia de prova: divisibilidade, medidas, proporções, porcentagem, juros e médias.",
+  },
+  geometria: { nome: "Geometria", descricao: "Ângulos, polígonos, perímetro, área, sólidos e volume." },
   expressoes: { nome: "Expressões", descricao: "Letras no lugar de números: polinômios, produtos notáveis e fatoração." },
   equacoes: { nome: "Equações", descricao: "Encontrar o valor desconhecido: 1º e 2º grau, sistemas e inequações." },
   funcoes: { nome: "Funções", descricao: "Relações entre grandezas e seus gráficos." },
@@ -112,6 +117,6 @@ export type Conceito = {
   exemplos: Exemplo[];
   /** De 2 a 4 erros comuns. */
   errosComuns: ErroComum[];
-  /** 6 de fixação, 4 de revisão e 2 de desafio, todos originais. */
+  /** No mínimo 6 de fixação, 4 de revisão e 2 de desafio (sem máximo), todos originais. */
   exercicios: Exercicio[];
 };

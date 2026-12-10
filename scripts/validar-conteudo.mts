@@ -83,12 +83,24 @@ for (const arq of arquivos) {
       if (new Set(e.opcoes).size !== e.opcoes.length) erros.push(`${e.id}: opções repetidas`);
       e.opcoes.forEach((o, i) => texto(`${e.id}.opcao${i}`, o));
     } else {
+      if (/\d\.\d{3}(?!\d)/.test(e.resposta) || /R\$|%/.test(e.resposta)) erros.push(`${e.id}: resposta canônica sem milhar, R$ ou % ("${e.resposta}")`);
       if (lerConjunto(e.resposta) === null) erros.push(`${e.id}: resposta "${e.resposta}" não é número, fração ou conjunto`);
       else if (!corrigir(e, e.resposta)) erros.push(`${e.id}: a própria resposta não passa na correção`);
     }
   }
   if (contagem.fixacao < 6 || contagem.revisao < 4 || contagem.desafio < 2) {
     erros.push(`${s}: séries incompletas (fixação ${contagem.fixacao}, revisão ${contagem.revisao}, desafio ${contagem.desafio})`);
+  }
+}
+
+if (filtro.length === 0) {
+  const { conceitos } = await import("../content/index");
+  const posicao = new Map(conceitos.map((c, i) => [c.slug, i]));
+  if (conceitos.length !== arquivos.length) erros.push(`content/index.ts lista ${conceitos.length} conceitos, mas há ${arquivos.length} arquivos`);
+  for (const c of conceitos) {
+    for (const p of c.prerequisitos) {
+      if ((posicao.get(p) ?? Infinity) > posicao.get(c.slug)!) erros.push(`${c.slug}: vem antes do pré-requisito "${p}" na trilha`);
+    }
   }
 }
 

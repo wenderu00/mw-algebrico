@@ -49,6 +49,18 @@ const conceito: Conceito = {
       ],
       destaque: "0x = k \\;\\begin{cases} k \\neq 0: & S = \\varnothing \\\\ k = 0: & S = \\mathbb{R} \\end{cases}",
     },
+    {
+      id: "parametro",
+      titulo: "Equação com parâmetro: discutir",
+      paragrafos: [
+        "Quando aparece outra letra além de $x$, como $m$ ou $k$, ela é um parâmetro: um número fixo que ainda não foi escolhido. Discutir a equação é dizer, para cada valor do parâmetro, se a solução é única, se há infinitas ou se não há nenhuma.",
+        "Roteiro: escreva a equação na forma $ax = b$, com $a$ e $b$ dependendo do parâmetro. Ache os valores que zeram $a$ e, para cada um, veja se $b$ também zera. Só divida por $a$ depois de garantir $a \\neq 0$.",
+        "Exemplo rápido: em $(m - 2)x = m^2 - 4$, o coeficiente zera só em $m = 2$, e aí $b = 0$: $S = \\mathbb{R}$. Para $m \\neq 2$, $x = \\frac{(m-2)(m+2)}{m-2} = m + 2$. Com $m = -2$ a solução é $x = 0$, que continua única.",
+        "Duas equações são equivalentes quando têm o mesmo conjunto solução. Somar o mesmo número aos dois lados, ou multiplicar por um número diferente de zero, gera uma equação equivalente. Multiplicar ou dividir por uma expressão que pode valer zero, como $m - 2$, não garante isso.",
+      ],
+      destaque: "ax = b \\;\\begin{cases} a \\neq 0: & x = \\frac{b}{a} \\text{ (única)} \\\\ a = 0 \\text{ e } b = 0: & S = \\mathbb{R} \\\\ a = 0 \\text{ e } b \\neq 0: & S = \\varnothing \\end{cases}",
+      dica: "Cancelar $m - 2$ dos dois lados e responder $x = m + 2$ para todo $m$ é o erro clássico: o caso $m = 2$ some da resposta.",
+    },
   ],
   exemplos: [
     {
@@ -84,6 +96,17 @@ const conceito: Conceito = {
         { explicacao: "Nenhum número vezes zero dá $-3$.", conta: "S = \\varnothing" },
       ],
       resposta: "Não tem solução: $S = \\varnothing$",
+    },
+    {
+      id: "ex-4",
+      titulo: "Discutindo um parâmetro",
+      enunciado: "Discuta, em função de $k$, a equação $k^2x - 1 = x + k$, na incógnita $x$.",
+      passos: [
+        { explicacao: "Junte os termos com $x$ à esquerda e o resto à direita.", conta: "(k^2 - 1)x = k + 1" },
+        { explicacao: "O coeficiente zera em $k = 1$ ou $k = -1$. Teste cada um.", conta: "k = 1:\\ 0x = 2 \\qquad k = -1:\\ 0x = 0" },
+        { explicacao: "Para $k \\neq \\pm 1$, divida e simplifique.", conta: "x = \\frac{k+1}{(k-1)(k+1)} = \\frac{1}{k-1}" },
+      ],
+      resposta: "$k = 1$: $S = \\varnothing$; $k = -1$: $S = \\mathbb{R}$; $k \\neq \\pm 1$: $x = \\frac{1}{k-1}$",
     },
   ],
   errosComuns: [
@@ -195,6 +218,36 @@ const conceito: Conceito = {
       ],
       dificuldade: 1,
       tempoReferenciaSeg: 45,
+    },
+    {
+      id: "equacao-1-grau-fixacao-7",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "Na equação $(m - 3)x = m^2 - 9$, na incógnita $x$, para qual valor de $m$ há infinitas soluções?",
+      opcoes: ["$m = -3$", "$m = 9$", "$m = 3$", "$m = 3$ ou $m = -3$", "para nenhum valor de $m$"],
+      correta: 2,
+      resolucao: [
+        { explicacao: "O coeficiente de $x$ zera só em $m = 3$.", conta: "m - 3 = 0 \\implies m = 3" },
+        { explicacao: "Com $m = 3$, o lado direito também zera.", conta: "0x = 9 - 9 = 0 \\implies S = \\mathbb{R}" },
+        { explicacao: "Com $m = -3$ o coeficiente vale $-6$, então a solução é única.", conta: "-6x = 0 \\implies x = 0" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 45,
+    },
+    {
+      id: "equacao-1-grau-fixacao-8",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "As equações $3x - 4 = 8$ e $ax + 2 = 10$, na incógnita $x$, são equivalentes. O valor de $a$ é:",
+      opcoes: ["$a = 2$", "$a = \\frac{1}{2}$", "$a = 3$", "$a = \\frac{5}{2}$"],
+      correta: 0,
+      resolucao: [
+        { explicacao: "Equivalentes têm a mesma solução. Resolva a primeira.", conta: "3x = 12 \\implies x = 4" },
+        { explicacao: "Substitua $x = 4$ na segunda.", conta: "4a + 2 = 10" },
+        { explicacao: "Isole $a$.", conta: "4a = 8 \\implies a = 2" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 40,
     },
     {
       id: "equacao-1-grau-revisao-1",

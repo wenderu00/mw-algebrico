@@ -7,7 +7,7 @@ import { conceitos } from "@/content";
 
 export const metadata: Metadata = {
   title: "Trilha",
-  description: "A ordem de estudo dos 20 conceitos, com pré-requisitos e o próximo passo recomendado.",
+  description: `A ordem de estudo dos ${conceitos.length} conceitos, com pré-requisitos e o próximo passo recomendado.`,
 };
 
 export default function PaginaTrilha() {

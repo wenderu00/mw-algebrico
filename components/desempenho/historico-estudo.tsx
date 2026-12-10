@@ -7,7 +7,7 @@ import { CodeComment } from "@/components/ui/code-comment";
 import { Timeline, type TimelineItem } from "@/components/ui/timeline";
 import { conceitoPorSlug } from "@/content";
 import { series } from "@/content/tipos";
-import { classificar, formatarPct, sessoes } from "@/lib/desempenho/metricas";
+import { classificar, formatarPct, origemRotulo, sessoes } from "@/lib/desempenho/metricas";
 import type { Tentativa } from "@/lib/desempenho/tipos";
 
 const maxSessoes = 8;
@@ -20,7 +20,10 @@ export function HistoricoEstudo({ tentativas }: { tentativas: Tentativa[] }) {
   const itens: TimelineItem[] = recentes.map((s) => {
     const c = classificar(s.resumo);
     return {
-      title: `${conceitoPorSlug(s.conceito)?.titulo ?? s.conceito} · ${series[s.serie].nome}`,
+      title:
+        s.origem === "conceito"
+          ? `${conceitoPorSlug(s.conceito)?.titulo ?? s.conceito} · ${series[s.serie].nome}`
+          : `${origemRotulo[s.origem]} · ${new Set(s.tentativas.map((t) => t.conceito)).size} conceitos`,
       description: c
         ? `${c.rotulo}: ${formatarPct(s.resumo.acertoPct)} de acerto em ${s.resumo.total} exercícios, ritmo ${formatarRitmo(s.resumo.ritmo)}.`
         : undefined,

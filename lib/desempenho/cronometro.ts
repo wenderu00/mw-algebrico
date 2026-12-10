@@ -93,5 +93,8 @@ export function useCronometro() {
     setMs(0);
   }, [relogio]);
 
-  return { ms, rodando, iniciar, pausar, parar, zerar };
+  /** Leitura exata, sem parar (o `ms` do estado só atualiza 4 vezes por segundo). */
+  const ler = useCallback(() => relogio.ler(), [relogio]);
+
+  return { ms, rodando, iniciar, pausar, parar, zerar, ler };
 }

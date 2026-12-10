@@ -59,6 +59,19 @@ const conceito: Conceito = {
       ],
       destaque: "a^3 + b^3 = (a+b)(a^2 - ab + b^2)",
     },
+    {
+      id: "a-diferente-de-1-e-potencias",
+      titulo: "Trinômio com a diferente de 1 e potências iguais",
+      paragrafos: [
+        "Em $ax^2 + bx + c$ com $a \\ne 1$, procure dois números com soma $b$ e produto $a \\cdot c$. Use-os para quebrar o termo do meio em duas parcelas e termine por agrupamento.",
+        "Em $2x^2 + 7x + 3$: $a \\cdot c = 6$, e $1$ e $6$ somam $7$. Então $2x^2 + x + 6x + 3 = x(2x + 1) + 3(2x + 1) = (2x + 1)(x + 3)$.",
+        "Outro caminho: se $x_1$ e $x_2$ são as raízes de $ax^2 + bx + c = 0$, a forma fatorada é $a(x - x_1)(x - x_2)$. No exemplo, as raízes são $-\\dfrac{1}{2}$ e $-3$, e $2\\left(x + \\dfrac{1}{2}\\right)(x + 3) = (2x + 1)(x + 3)$.",
+        "Para qualquer $n$, $x^n - y^n$ tem o fator $x - y$: $x^n - y^n = (x - y)(x^{n-1} + x^{n-2}y + \\dots + y^{n-1})$. Se $n$ é par, também tem o fator $x + y$.",
+        "Já $x^n + y^n$ tem o fator $x + y$ só quando $n$ é ímpar: $x^n + y^n = (x + y)(x^{n-1} - x^{n-2}y + \\dots + y^{n-1})$, com sinais alternados. Com $n$ par não aparece $x + y$ nem $x - y$, e $x^2 + y^2$ não se fatora nos reais.",
+      ],
+      destaque: "ax^2 + bx + c = a(x - x_1)(x - x_2)",
+      dica: "Expoente par em uma soma pode ter um fator ímpar escondido: $x^6 + 1 = (x^2)^3 + 1^3$ é soma de cubos.",
+    },
   ],
   exemplos: [
     {
@@ -208,6 +221,36 @@ const conceito: Conceito = {
       ],
       dificuldade: 1,
       tempoReferenciaSeg: 40,
+    },
+    {
+      id: "fatoracao-fixacao-7",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "Fatore $3x^2 - 5x - 2$.",
+      opcoes: ["$(3x - 1)(x + 2)$", "$(3x + 1)(x - 2)$", "$(3x + 2)(x - 1)$", "$(3x - 2)(x + 1)$", "$(3x - 1)(x - 2)$"],
+      correta: 1,
+      resolucao: [
+        { explicacao: "Procure dois números com soma $-5$ e produto $a \\cdot c = 3 \\cdot (-2) = -6$.", conta: "(-6) + 1 = -5,\\quad (-6) \\cdot 1 = -6" },
+        { explicacao: "Quebre o termo do meio com esses números.", conta: "3x^2 - 6x + x - 2" },
+        { explicacao: "Agrupe e tire o fator comum de cada par.", conta: "3x(x - 2) + 1(x - 2)" },
+        { explicacao: "Coloque $(x - 2)$ em evidência.", conta: "(3x + 1)(x - 2)" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 60,
+    },
+    {
+      id: "fatoracao-fixacao-8",
+      serie: "fixacao",
+      tipo: "numerica",
+      enunciado: "Sabendo que $x - y = 1$, $x + y = 7$ e $x^2 + y^2 = 25$, calcule $x^4 - y^4$.",
+      rotulo: "Valor",
+      resposta: "175",
+      resolucao: [
+        { explicacao: "Como o expoente é par, $x^4 - y^4$ tem os fatores $x - y$ e $x + y$.", conta: "x^4 - y^4 = (x^2 - y^2)(x^2 + y^2) = (x - y)(x + y)(x^2 + y^2)" },
+        { explicacao: "Substitua os valores dados.", conta: "1 \\cdot 7 \\cdot 25 = 175" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 45,
     },
     {
       id: "fatoracao-revisao-1",

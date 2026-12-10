@@ -14,7 +14,7 @@ export default function PaginaDesempenho() {
       <PageHeader
         kicker="desempenho"
         title="Seu desempenho"
-        description="Acerto e tempo de cada resposta, cruzados como no Algebrista. Os dados ficam só neste navegador."
+        description="Acerto e tempo de cada resposta, da prática, dos simulados e da revisão, cruzados como no Algebrista. Os dados ficam só neste navegador."
       />
       <PainelDesempenho />
     </div>

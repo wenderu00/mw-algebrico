@@ -48,6 +48,17 @@ const conceito: Conceito = {
       destaque: "\\frac{a}{\\sqrt{b} + \\sqrt{c}} \\cdot \\frac{\\sqrt{b} - \\sqrt{c}}{\\sqrt{b} - \\sqrt{c}} = \\frac{a(\\sqrt{b} - \\sqrt{c})}{b - c}",
       dica: "O conjugado de $\\sqrt{7} + 2$ é $\\sqrt{7} - 2$, e o de $1 - \\sqrt{3}$ é $1 + \\sqrt{3}$.",
     },
+    {
+      id: "radicais-duplos",
+      titulo: "Radicais duplos",
+      paragrafos: [
+        "Radical duplo é uma raiz com outra raiz dentro, como $\\sqrt{7 + 4\\sqrt{3}}$. Escreva-o na forma $\\sqrt{A \\pm \\sqrt{B}}$ e calcule $C = \\sqrt{A^2 - B}$. Com $4\\sqrt{3} = \\sqrt{48}$, fica $A = 7$, $B = 48$ e $C = \\sqrt{49 - 48} = 1$, então $\\sqrt{7 + 4\\sqrt{3}} = \\sqrt{4} + \\sqrt{3} = 2 + \\sqrt{3}$.",
+        "A fórmula só simplifica quando $A^2 - B$ é quadrado perfeito. Se não for, $C$ continua com raiz e o radical duplo não se desfaz em raízes simples.",
+        "Atalho: enxergue um quadrado de soma. Como $(\\sqrt{x} \\pm \\sqrt{y})^2 = x + y \\pm 2\\sqrt{xy}$, escreva a raiz de dentro como $2\\sqrt{xy}$ e procure dois números com soma $x + y$ e produto $xy$. Em $7 + 4\\sqrt{3} = 7 + 2\\sqrt{12}$, os números de soma 7 e produto 12 são 4 e 3, logo $7 + 4\\sqrt{3} = (\\sqrt{4} + \\sqrt{3})^2 = (2 + \\sqrt{3})^2$.",
+      ],
+      destaque: "\\sqrt{A \\pm \\sqrt{B}} = \\sqrt{\\tfrac{A + C}{2}} \\pm \\sqrt{\\tfrac{A - C}{2}}, \\quad C = \\sqrt{A^2 - B}",
+      dica: "Na diferença, o termo maior vem primeiro: $\\sqrt{5 - 2\\sqrt{6}} = \\sqrt{3} - \\sqrt{2}$, e não $\\sqrt{2} - \\sqrt{3}$, que é negativo.",
+    },
   ],
   exemplos: [
     {
@@ -182,6 +193,35 @@ const conceito: Conceito = {
         { explicacao: "Multiplique pelo conjugado $3 - \\sqrt{2}$.", conta: "\\frac{7(3-\\sqrt{2})}{9 - 2} = \\frac{7(3-\\sqrt{2})}{7}" },
         { explicacao: "Cancele o $7$ e identifique $a$ e $b$.", conta: "3 - \\sqrt{2} \\Rightarrow a = 3,\\ b = -1" },
         { explicacao: "Calcule.", conta: "a - b = 3 - (-1) = 4" },
+      ],
+      dificuldade: 2,
+      tempoReferenciaSeg: 60,
+    },
+    {
+      id: "racionalizacao-fixacao-7",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "O radical duplo $\\sqrt{5 + 2\\sqrt{6}}$ é igual a:",
+      opcoes: ["$\\sqrt{5} + \\sqrt{6}$", "$\\sqrt{3} - \\sqrt{2}$", "$1 + \\sqrt{6}$", "$\\sqrt{3} + \\sqrt{2}$"],
+      correta: 3,
+      resolucao: [
+        { explicacao: "Procure dois números com soma 5 e produto 6: são 3 e 2.", conta: "(\\sqrt{3} + \\sqrt{2})^2 = 3 + 2 + 2\\sqrt{6} = 5 + 2\\sqrt{6}" },
+        { explicacao: "Tire a raiz dos dois lados.", conta: "\\sqrt{5 + 2\\sqrt{6}} = \\sqrt{3} + \\sqrt{2}" },
+      ],
+      dificuldade: 1,
+      tempoReferenciaSeg: 40,
+    },
+    {
+      id: "racionalizacao-fixacao-8",
+      serie: "fixacao",
+      tipo: "multipla",
+      enunciado: "Simplifique $\\sqrt{11 - 6\\sqrt{2}}$.",
+      opcoes: ["$\\sqrt{2} - 3$", "$3 - \\sqrt{2}$", "$\\sqrt{11} - \\sqrt{6}$", "$9 - \\sqrt{2}$", "$3 + \\sqrt{2}$"],
+      correta: 1,
+      resolucao: [
+        { explicacao: "Ponha o $6$ para dentro da raiz: $6\\sqrt{2} = \\sqrt{72}$. Então $A = 11$ e $B = 72$.", conta: "C = \\sqrt{121 - 72} = \\sqrt{49} = 7" },
+        { explicacao: "Aplique a fórmula.", conta: "\\sqrt{\\tfrac{11 + 7}{2}} - \\sqrt{\\tfrac{11 - 7}{2}} = \\sqrt{9} - \\sqrt{2} = 3 - \\sqrt{2}" },
+        { explicacao: "O resultado precisa ser positivo, por isso é $3 - \\sqrt{2}$ e não $\\sqrt{2} - 3$." },
       ],
       dificuldade: 2,
       tempoReferenciaSeg: 60,

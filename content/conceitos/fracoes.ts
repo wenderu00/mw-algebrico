@@ -5,7 +5,7 @@ const conceito: Conceito = {
   titulo: "Frações e números racionais",
   bloco: "numeros",
   nivel: 1,
-  prerequisitos: ["expressoes-numericas"],
+  prerequisitos: ["expressoes-numericas", "mmc-mdc"],
   resumo: "Simplificar, somar, multiplicar e dividir frações com segurança, a base de toda conta com letras.",
   ideiaCentral:
     "Uma fração $\\frac{a}{b}$ é a divisão de $a$ por $b$. Para somar, as partes precisam ter o mesmo tamanho (mesmo denominador); para multiplicar, basta multiplicar em linha; para dividir, multiplique pelo inverso.",

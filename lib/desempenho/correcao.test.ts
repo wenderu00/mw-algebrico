@@ -25,6 +25,18 @@ describe("lerNumero", () => {
     expect(lerNumero("1/0")).toBeNull();
     expect(lerNumero("2x")).toBeNull();
     expect(lerNumero("1,2,3")).toBeNull();
+    expect(lerNumero("1/2/3")).toBeNull();
+    expect(lerNumero("1.25.0")).toBeNull();
+  });
+
+  it("aceita dinheiro, porcentagem e milhar em pt-BR", () => {
+    expect(lerNumero("R$ 1.250,00")).toBe(1250);
+    expect(lerNumero("1.250")).toBe(1250);
+    expect(lerNumero("12.345.678")).toBe(12345678);
+    expect(lerNumero("1 250,5")).toBe(1250.5);
+    expect(lerNumero("12%")).toBe(12);
+    expect(lerNumero("0.125")).toBe(0.125);
+    expect(lerNumero("−3/−2")).toBe(1.5);
   });
 });
 

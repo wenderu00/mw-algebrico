@@ -1,17 +1,29 @@
 import type { Exercicio } from "@/content/tipos";
 
-/** Lê "5", "-3", "2,5", "2.5", "-3/2", " 1 / 4 ". Devolve null se não for número. */
+/**
+ * Um número em pt-BR para Number: "2,5" e "2.5" valem 2,5; "1.250" e "1.250,50" usam ponto de milhar.
+ * Um primeiro grupo começado por 0 ("0.125") nunca é milhar.
+ */
+function decimal(t: string): number | null {
+  if (/^-?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/.test(t)) return Number(t.replace(/\./g, "").replace(",", "."));
+  if (/^-?\d+(?:[.,]\d+)?$/.test(t)) return Number(t.replace(",", "."));
+  return null;
+}
+
+/**
+ * Lê "5", "-3", "2,5", "2.5", "-3/2", " 1 / 4 ", "R$ 1.250,00", "12%". Devolve null se não for número.
+ * "R$" e "%" são só decoração: "12%" vale 12 (a resposta canônica diz a unidade no rótulo).
+ */
 export function lerNumero(texto: string): number | null {
-  const t = texto.trim().replace(/\s+/g, "").replace("−", "-");
+  const t = texto.replace(/R\$/gi, "").replace(/%/g, "").replace(/\s+/g, "").replaceAll("−", "-");
   if (!t) return null;
-  const fracao = t.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);
-  if (fracao) {
-    const num = Number(fracao[1].replace(",", "."));
-    const den = Number(fracao[2].replace(",", "."));
-    return den === 0 ? null : num / den;
+  const barra = t.split("/");
+  if (barra.length === 2) {
+    const num = decimal(barra[0]);
+    const den = decimal(barra[1]);
+    return num === null || den === null || den === 0 ? null : num / den;
   }
-  if (!/^-?\d+(?:[.,]\d+)?$/.test(t)) return null;
-  return Number(t.replace(",", "."));
+  return barra.length === 1 ? decimal(t) : null;
 }
 
 /** Lê um conjunto separado por ";". Devolve null se algum item não for número. */
