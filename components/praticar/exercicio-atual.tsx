@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, BookOpen, SkipForward, Timer } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, SkipForward, Timer } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import { RichText, Tex } from "@/components/math/tex";
+import { Calculadora, useCalculadoraAberta, type CalculadoraHandle } from "@/components/praticar/calculadora";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { CodeComment } from "@/components/ui/code-comment";
@@ -64,6 +65,29 @@ export function ExercicioAtual({
   const [resposta, setResposta] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [resultado, setResultado] = useState<Tentativa | null>(null);
+  const [calculadoraAberta, setCalculadoraAberta] = useCalculadoraAberta();
+  const calculadoraRef = useRef<CalculadoraHandle>(null);
+  const botaoCalculadoraRef = useRef<HTMLButtonElement>(null);
+  const confirmarRef = useRef<HTMLButtonElement>(null);
+  const calculadoraId = `${id}-calculadora`;
+
+  function alternarCalculadora() {
+    const abrir = !calculadoraAberta;
+    setCalculadoraAberta(abrir);
+    // Ao abrir pelo botão, o teclado físico já digita na calculadora.
+    if (abrir) requestAnimationFrame(() => calculadoraRef.current?.focar());
+  }
+
+  /** Põe o resultado da calculadora na resposta e traz o botão de confirmar para acima do painel. */
+  function usarResultado(valor: string) {
+    escolher(valor);
+    confirmarRef.current?.scrollIntoView({ block: "nearest" });
+  }
+
+  function fecharCalculadora() {
+    setCalculadoraAberta(false);
+    botaoCalculadoraRef.current?.focus();
+  }
 
   useEffect(() => {
     enunciadoRef.current?.focus();
@@ -133,9 +157,9 @@ export function ExercicioAtual({
 
   return (
     <section aria-label={rotulo} className="flex flex-col gap-6">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between gap-3 sm:gap-4">
         <Progress
-          className="flex-1"
+          className="min-w-0 flex-1"
           value={posicao}
           max={total}
           label={`${rotulo}: exercício ${posicao} de ${total}`}
@@ -153,6 +177,19 @@ export function ExercicioAtual({
             <TooltipContent>O cronômetro pausa quando você sai da aba.</TooltipContent>
           </Tooltip>
         )}
+        <Button
+          ref={botaoCalculadoraRef}
+          type="button"
+          size="sm"
+          variant={calculadoraAberta ? "secondary" : "ghost"}
+          aria-expanded={calculadoraAberta}
+          aria-controls={calculadoraAberta ? calculadoraId : undefined}
+          onClick={alternarCalculadora}
+          className="-mb-1.5"
+        >
+          <Calculator aria-hidden="true" />
+          <span className="max-sm:sr-only">Calculadora</span>
+        </Button>
       </div>
 
       <form onSubmit={confirmar} onKeyDown={aoTeclar} className="flex flex-col gap-6" noValidate>
@@ -177,7 +214,7 @@ export function ExercicioAtual({
 
         {!resultado && (
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit">Confirmar resposta</Button>
+            <Button ref={confirmarRef} type="submit">Confirmar resposta</Button>
             <Button type="button" variant="ghost" onClick={onPular}>
               <SkipForward aria-hidden="true" />
               Pular
@@ -218,6 +255,15 @@ export function ExercicioAtual({
           </div>
         )}
       </div>
+
+      {calculadoraAberta && (
+        <Calculadora
+          ref={calculadoraRef}
+          id={calculadoraId}
+          onFechar={fecharCalculadora}
+          onUsar={exercicio.tipo === "numerica" && !resultado ? usarResultado : undefined}
+        />
+      )}
     </section>
   );
 }
