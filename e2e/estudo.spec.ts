@@ -103,3 +103,26 @@ test("o desempenho filtra por origem e mostra o diagnóstico com a causa prováv
   await expect(page.getByRole("heading", { name: "Causas prováveis" })).toBeVisible();
   await expect(page.getByRole("tabpanel")).toContainText("Números decimais e dízimas");
 });
+
+test("a calculadora da prática põe o resultado na resposta e continua aberta", async ({ page }) => {
+  await semear(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/conceitos/porcentagem/#praticar");
+  await page.getByRole("button", { name: "Começar série de fixação" }).click();
+
+  await page.getByRole("button", { name: "Calculadora" }).click();
+  const calculadora = page.getByRole("region", { name: "Calculadora" });
+  await page.keyboard.type("1260*35/100");
+  await expect(calculadora.getByRole("status")).toHaveText("= 441");
+  await calculadora.getByRole("button", { name: "Usar o resultado na resposta" }).click();
+  await expect(page.getByRole("textbox", { name: "Valor" })).toHaveValue("441");
+
+  // No celular o painel ocupa a largura toda sem criar rolagem lateral.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+
+  await page.getByRole("button", { name: "Confirmar resposta" }).click();
+  await page.getByRole("button", { name: "Próximo exercício" }).click();
+  await expect(calculadora).toBeVisible();
+  await page.getByRole("button", { name: "Fechar calculadora" }).click();
+  await expect(calculadora).toBeHidden();
+});
